@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sara's Job Plan</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1430);--ink:light-dark(#121826,#eef1f8);--soft:light-dark(#4a5368,#b4bdd3);--blue:#12317a;--blue2:light-dark(#eaf0fb,#16224a);--yel:#f6c500;--line:light-dark(#dfe4ee,#26335e);--card:light-dark(#ffffff,#111c3f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,4.6vw,48px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:18.5px;font-weight:700}
+p{margin:0 0 1em;max-width:72ch}
+a{color:inherit;text-decoration-color:var(--yel);text-decoration-thickness:2px;text-underline-offset:3px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.alt{background:var(--blue2)}
+.hero{background:var(--blue);color:#fff}
+.hero p{color:#dfe6f7;font-size:18.5px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.tr{background:#0d2560;border-radius:14px;padding:18px}
+.tr h3{color:var(--yel)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px;align-items:center;padding:9px 0;border-top:1px solid #23408a}
+.row:first-of-type{border-top:0}.row .a{color:#c9d3ee}.row .b{font-weight:600}.row svg{width:24px;height:24px}
+header.tabs{position:sticky;top:0;z-index:5;background:var(--blue);border-bottom:3px solid var(--yel)}
+header.tabs .in{display:flex;flex-wrap:wrap;gap:4px;padding:8px max(5vw,16px) 0}
+.tabbtn{background:transparent;border:0;border-radius:8px 8px 0 0;color:#c9d3ee;font:600 15px inherit;font-family:inherit;padding:10px 14px;min-height:44px;cursor:pointer}
+.tabbtn[aria-selected=true]{background:var(--yel);color:#121826}
+.tabbtn:hover{color:#fff}.tabbtn[aria-selected=true]:hover{color:#121826}
+section[data-tab][hidden]{display:none}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:16px}
+.stat{border-left:6px solid var(--yel);padding:4px 0 4px 16px}
+.stat b{display:block;font-size:34px;line-height:1.05;font-weight:800}
+.stat span{color:var(--soft);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box ul,.lane ul{margin:.3em 0 .8em;padding-left:1.2em}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--yel);color:#121826;border-radius:4px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.note,.small{font-size:14px;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:18px}
+.steps b{display:block}
+.week{display:grid;gap:10px;margin-top:16px}
+.task{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer}
+.task input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.task b{display:block}.task.done{opacity:.55}.task.done b{text-decoration:line-through}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--yel)}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+@media(max-width:760px){.days{grid-template-columns:minmax(0,1fr)}}
+.day{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--yel);border-radius:10px;padding:12px 14px}
+.day b{display:block;font-size:17px}
+.phase{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+@media(max-width:600px){.phase{grid-template-columns:minmax(0,1fr)}}
+.phase .when{font-weight:800;color:var(--blue)}
+:root[data-theme=dark] .phase .when,.phase .when{color:light-dark(#12317a,#f6c500)}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.nums span{background:var(--blue2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.chips li{background:var(--blue2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.lane{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:12px}
+@media(max-width:640px){.lane{grid-template-columns:minmax(0,1fr)}}
+.meter{height:10px;background:var(--line);border-radius:5px;margin:6px 0 4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--yel)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:10px}
+@media(max-width:560px){.job{grid-template-columns:minmax(0,1fr)}}
+.job .meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--blue2);border:1px solid var(--line);margin-right:6px}
+.pill.due,.pill.hi{background:var(--yel);color:#121826;border-color:var(--yel)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:700}}
+details.kit{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:10px}
+details.kit>summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+details.kit>summary::-webkit-details-marker{display:none}
+details.kit>summary::after{content:"+";font-size:22px;color:var(--soft)}
+details.kit[open]>summary::after{content:"–"}
+details.kit .body{padding:0 16px 16px}
+pre{white-space:pre-wrap;font:15px/1.55 inherit;font-family:inherit;background:var(--blue2);border-radius:8px;padding:14px;margin:10px 0 0;overflow-x:auto}
+pre.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px}
+button{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+@media(prefers-color-scheme:dark){button{border-color:var(--yel)}}
+.ghost{background:transparent;color:var(--ink)}
+.sm{padding:0 14px;font-size:14px}
+button:focus-visible,a:focus-visible,summary:focus-visible,.task:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.ttabs{display:flex;gap:8px;margin:20px 0 12px}
+.ttab{background:transparent;color:var(--ink)}.ttab.on{background:var(--blue);color:#fff}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.form[hidden]{display:none}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.form .wide{grid-column:1/-1}
+.form input,.form select,.form textarea,.tools input,.tools select,#restore{font:16px inherit;font-family:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.form textarea,#restore{min-height:70px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
+@media(max-width:520px){.item{grid-template-columns:minmax(0,1fr)}}
+.acts{display:flex;gap:8px;align-items:start;flex-wrap:wrap}
+.callout{background:var(--yel);color:#121826;border-radius:12px;padding:16px 18px;margin-top:16px}
+.callout a{text-decoration-color:#121826}
+footer{background:var(--blue);color:#c9d3ee;font-size:14px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="tabs" role="tablist" aria-label="Sections">
+ <div class="in" id="tabbar"></div>
+</header>
+
+<!-- ============ START HERE ============ -->
+<section data-tab="start" id="start">
+ <div class="band hero">
+  <div class="in grid">
+   <div>
+    <h1>Sara's job plan</h1>
+    <p>You already have the skill Brussels pays for: winning companies over and keeping them. There's a real English-speaking job market here. It just uses different job titles from sports, and most of it runs on who you know.</p>
+    <p>This app gives you one routine to follow. Do this week's list, log everything in the Tracker, and check the Jobs tab twice a week.</p>
+   </div>
+   <div class="tr" aria-label="Your sports work translated into Brussels job titles">
+    <h3>Your experience, translated</h3>
+    <div id="trans"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <h2>Your first five moves</h2>
+   <ol class="steps" id="moves"></ol>
+  </div>
+ </div>
+
+ <div class="band alt" id="week">
+  <div class="in">
+   <h2>This week's checklist</h2>
+   <p>Tick things off as you go. Start a new week each Monday.</p>
+   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+   <div class="week" id="tasks"></div>
+   <p style="margin-top:14px"><button class="ghost" id="reset">Start a new week</button></p>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <h2>Your weekly rhythm</h2>
+   <p>About two and a half hours a day, at the same time each day. A fixed routine means fewer decisions.</p>
+   <div class="days" id="days"></div>
+   <p class="note" style="margin-top:12px">Plus 30 minutes of French a day, any time, on the free Brulingua app once Actiris signs you up.</p>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="in">
+   <h2>The 90-day plan</h2>
+   <p>Each phase lists weekly targets. Hit most of them and interviews follow. If they don't, the checkpoints say what to change.</p>
+   <div id="phases"></div>
+   <div class="cols">
+    <div class="box"><h3>Day 30: no interviews yet?</h3><ul><li>Have an English speaker who works in Brussels read your CV.</li><li>Shift to about 70% reaching out to people and 30% applications.</li><li>Take any temp or event shift, just to get a Belgian reference.</li></ul></div>
+    <div class="box"><h3>Day 60: still nothing?</h3><ul><li>Widen your search to customer success, account coordinator, events coordinator and English-speaking sales roles in tech.</li><li>Take one paid bridge job: temp work, event crew, or remote work for a US company.</li><li>Ask your Actiris adviser about coaching and hiring subsidies.</li></ul></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <div class="callout"><b>Job hunting in a new country is hard and lonely.</b> If it gets heavy, the Community Help Service runs a free, anonymous English-language helpline, open 24/7: <b>+32 2 648 40 14</b>. Put one social thing in every week as well, such as a Toastmasters evening or the American Club drinks.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ TRACKER ============ -->
+<section data-tab="tracker" id="tracker" hidden>
+ <div class="band">
+  <div class="in">
+   <h2>Your tracker</h2>
+   <p>Log every job you apply for and every person you contact. A yellow "Follow up" tag appears when something has gone a week without a reply.</p>
+   <div class="big" id="kpis"></div>
+   <div class="ttabs" role="tablist" aria-label="Tracker lists"><button class="ttab on" data-k="jobs" id="tt-jobs">Jobs</button><button class="ttab" data-k="people" id="tt-people">People</button></div>
+   <div id="forms"></div>
+   <div class="tools"><label class="small" for="q">Search</label><input id="q" type="search" placeholder="Organisation, title, name"><label class="small" for="fstatus">Show</label><select id="fstatus"></select><button class="ghost sm" id="undo" hidden>Undo delete</button></div>
+   <div id="list"></div>
+   <details class="kit" style="margin-top:22px"><summary>Back up your tracker</summary><div class="body"><p>Everything you enter is saved on this computer. Once a month, click Copy backup and email it to yourself. If you ever move to a new computer, paste it below to bring everything back. Restoring replaces what's in the tracker now.</p><div class="tools"><button id="copyb">Copy backup</button><span class="small" id="bmsg" role="status"></span></div><label for="restore" class="small">Paste a backup here</label><textarea id="restore" style="width:100%"></textarea><div class="tools"><button class="ghost" id="rest">Restore from backup</button></div></div></details>
+  </div>
+ </div>
+</section>
+
+<!-- ============ JOBS ============ -->
+<section data-tab="jobs" id="jobs" hidden>
+ <div class="band">
+  <div class="in">
+   <h2>Open jobs that fit you</h2>
+   <p id="livenote">Checked by hand on 18 December 2026. Each one accepts English. Click "Add to tracker" to save it to your list.</p>
+   <div id="live"></div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="in">
+   <h2>Search these job titles</h2>
+   <p>Put each one into the job sites below, and set an email alert for the top three. Brussels uses these words for the work you did.</p>
+   <ul class="chips" id="chips"></ul>
+   <p class="note" style="margin-top:12px">Many ads are written in French, so set alerts for these titles too: <b>chargé(e) de partenariats</b>, <b>responsable partenariats</b>, <b>gestionnaire de comptes</b>.</p>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <h2>Seven places your skills fit, best first</h2>
+   <div id="lanelist"></div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="in">
+   <h2>Job sites that work in English</h2>
+   <p>Check the first three twice a week.</p>
+   <div class="cols" id="boardlist"></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <h2>Recruiters who place English speakers</h2>
+   <p>Register with two or three. Send your CV with a short note saying what you're after: "partnerships or account management, English-speaking, Brussels, full EU work rights".</p>
+   <div class="cols" id="reclist"></div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="in">
+   <h2>Bridge work: get a Belgian line on your CV fast</h2>
+   <p>A short paid job here makes employers far more comfortable. 39% of temp workers in one Belgian study were later hired by a company they had temped at.</p>
+   <div class="cols" id="bridges"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PEOPLE & EVENTS ============ -->
+<section data-tab="people" id="people" hidden>
+ <div class="band">
+  <div class="in">
+   <h2>Most Brussels jobs come through people</h2>
+   <p>Aim for <b>two short conversations a week</b> with people who work where you'd like to work. You did this for a living: it's prospecting, with you as the product. End every coffee with two questions: <b>"Who else should I talk to?"</b> and <b>"May I mention your name?"</b></p>
+   <div class="cols" id="netlist"></div>
+  </div>
+ </div>
+ <div class="band alt">
+  <div class="in">
+   <h2>Events coming up</h2>
+   <p>Events marked "work" hire temporary staff, which is a quick way to earn and meet people.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>When</th><th>What</th><th>Why go</th></tr></thead><tbody id="events"></tbody></table></div>
+   <p class="note" style="margin-top:12px">The Brussels Marathon no longer runs: the city dropped it after 2025. The 20 km de Bruxelles is now the big race to volunteer at.</p>
+  </div>
+ </div>
+ <div class="band">
+  <div class="in">
+   <h2>Volunteer for a local reference</h2>
+   <div class="cols" id="vols"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ TOOLKIT ============ -->
+<section data-tab="toolkit" id="toolkit" hidden>
+ <div class="band">
+  <div class="in">
+   <h2>Your toolkit</h2>
+   <p>Ready-to-use text. Open one, click Copy, paste it, then fill in the [square brackets] with your own facts. Use your real numbers. If the "20 to 45 accounts" figure isn't right, swap in what is.</p>
+   <div id="kits"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ BELGIUM BASICS ============ -->
+<section data-tab="basics" id="basics" hidden>
+ <div class="band">
+  <div class="in">
+   <h2>Pay: what to expect</h2>
+   <p>Belgian salaries are quoted <b>gross per month</b>. Multiply by about <b>13.92</b> for the yearly figure, because you also get a 13th month and holiday pay. Take-home is roughly <b>55–60% of gross</b>.</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Role</th><th>3–5 years</th><th>5–10 years</th><th>Extras</th></tr></thead><tbody id="pay"></tbody></table></div>
+   <p class="note" style="margin-top:8px">Company roles are from the Michael Page Belgium 2026 salary guide. NGO and association roles are from real Brussels job ads: they pay noticeably less than companies.</p>
+   <div class="cols">
+    <div class="box"><h3>The extras that come with a salary</h3><ul><li><b>13th month:</b> a bonus month's pay at year end.</li><li><b>Holiday pay:</b> about 92% of a month's pay, paid in May or June.</li><li><b>Meal vouchers:</b> up to €10 per day worked, on a card.</li><li><b>Eco-vouchers:</b> up to €250 a year.</li><li><b>Hospital insurance</b> through work, often extendable to family.</li><li><b>Company car</b> in many sales roles.</li></ul></div>
+    <div class="box"><h3>"What are your salary expectations?"</h3><p>Give a range in <b>gross per month</b> and say it's "before benefits". Then ask what the package includes. NGOs and associations often have fixed pay scales, so you can ask, "What budget is set for this role?" Negotiate once there's a written offer.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="in">
+   <h2>Contracts</h2>
+   <div class="cols">
+    <div class="box"><h3>CDI: permanent</h3><p>The standard contract. In the first 6 months, either side can end it with 1 week's notice. That works like a trial period.</p></div>
+    <div class="box"><h3>CDD: fixed-term</h3><p>Up to 4 in a row, each at least 3 months, 2 years in total. Break the rules and the job becomes permanent.</p></div>
+    <div class="box"><h3>Interim: temp agency</h3><p>Paid through an agency like Randstad or Robert Half. It's a common way in, because many temps get hired permanently.</p></div>
+    <div class="box"><h3>Part-time</h3><p>Allowed down to one tenth of full-time hours since June 2026, and it must be in writing.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <h2>Freelancing</h2>
+   <div class="cols">
+    <div class="box"><h3>Easiest: through Smart</h3><p>The <a href="https://smartbe.be/en/">Smart cooperative</a> invoices your client and pays you as an employee, so you don't have to set up a business. It's good for testing sponsorship or event-sales gigs. Each job must be at least 3 hours and €70.</p></div>
+    <div class="box"><h3>Your own business</h3><ul><li>Register at a business counter ("guichet d'entreprises"): €111.50.</li><li>Join a social insurance fund. Expect at least about €3,560 a year in contributions as a full-time freelancer, so only do this once you have steady clients.</li><li>No VAT charged below €25,000 a year of sales.</li></ul><p><a href="https://info.hub.brussels/en/">hub.brussels</a> gives free advice in English.</p></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="in">
+   <h2>How hiring works here</h2>
+   <div class="cols" id="norms"></div>
+  </div>
+ </div>
+
+ <div class="band">
+  <div class="in">
+   <h2>Learning French, for free or close to it</h2>
+   <div class="cols">
+    <div class="box"><h3>Actiris language cheques <span class="tag">Free</span></h3><p>40 hours of one-to-one or 60 hours of group French, paid in full. You must live in Brussels, be registered with Actiris as a job seeker, take a short language test, and have a job goal. Ask your Actiris adviser.</p></div>
+    <div class="box"><h3>Brulingua <span class="tag">Free</span></h3><p>An online course and app for French, Dutch and other languages, free once you're registered with Actiris.</p></div>
+    <div class="box"><h3>Evening classes</h3><p>EPFC and other subsidised adult schools charge about €32 a year to register, plus about €100–130 per level. Alliance Française runs paid courses.</p></div>
+    <div class="box"><h3>Dutch, too</h3><p>Brussels is officially bilingual, so a little Dutch helps you stand out. Lower levels at the CVO adult schools are free for Brussels residents. The Huis van het Nederlands runs free conversation tables.</p></div>
+   </div>
+   <div class="scroll" style="margin-top:16px"><table><thead><tr><th>Level</th><th>What it means</th></tr></thead><tbody id="cefr"></tbody></table></div>
+  </div>
+ </div>
+
+ <div class="band alt">
+  <div class="in">
+   <h2>Other things to know</h2>
+   <div class="cols">
+    <div class="box"><h3>Your US degree</h3><p>Companies and NGOs almost never ask for official recognition. You only need it for public-sector or EU jobs. The Flemish office (NARIC-Vlaanderen) does it <b>free for people registered with Actiris</b>. It takes 4 months or more, so start it early if you want EU jobs.</p></div>
+    <div class="box"><h3>Unemployment benefits</h3><p>You can't claim them yet: you need 312 days of work in Belgium first. Register with Actiris anyway. It's free and it unlocks the French classes, job matching and free degree recognition.</p></div>
+    <div class="box"><h3>Scams to avoid</h3><ul><li>Jobs offered over WhatsApp, especially "tasks" paid in crypto.</li><li>Any fee to apply, train, or get a "work permit". You already have the right to work.</li><li>Being paid to move money through your bank account.</li><li>Requests for ID or bank details before a signed contract.</li></ul><p>Forward anything suspicious to <b>suspicious@safeonweb.be</b>.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <p>Made for Sara, December 2026. Job openings change every week, so check each one before you apply. Click any link to open it in your web browser.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A=(u,t)=>`<a href="${u}">${t}</a>`;
+
+/* ---------- tabs ---------- */
+const TABS=[['start','Start here'],['tracker','Tracker'],['jobs','Jobs'],['people','People & events'],['toolkit','Toolkit'],['basics','Belgium basics']];
+$('tabbar').innerHTML=TABS.map(([k,l])=>`<button class="tabbtn" role="tab" id="tab-${k}" data-t="${k}" aria-controls="${k}">${l}</button>`).join('');
+function show(k){if(!TABS.some(t=>t[0]===k))k='start';document.querySelectorAll('section[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==k);document.querySelectorAll('.tabbtn').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));try{localStorage.setItem('sara-tab',k)}catch(e){}}
+$('tabbar').addEventListener('click',e=>{const b=e.target.closest('.tabbtn');if(!b)return;show(b.dataset.t);if(location.hash!=='#'+b.dataset.t)history.replaceState(null,'','#'+b.dataset.t);scrollTo(0,0)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+let first='start';try{first=location.hash.slice(1)||localStorage.getItem('sara-tab')||'start'}catch(e){}
+show(first);
+window.goTab=k=>{show(k);scrollTo(0,0)};
+
+/* open web links in the real browser when running as the Mac app */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(/^https?:/.test(h)){if(window.__TAURI__?.opener){e.preventDefault();window.__TAURI__.opener.openUrl(h)}else a.target='_blank'}});
+
+/* ---------- start ---------- */
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="#f6c500" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+$('trans').innerHTML=[["Corporate partnership services","Partner or account management"],["Selling sponsorships","Business development, sponsorship sales"],["Keeping sponsors renewing","Client retention, key accounts, membership"],["Activations and game-day events","Events and stakeholder engagement"],["Community and foundation partners","Corporate fundraising (NGOs)"]].map(([a,b])=>`<div class="row"><span class="a">${a}</span>${arrow}<span class="b">${b}</span></div>`).join('');
+
+$('moves').innerHTML=[
+ ["Register with Actiris, the Brussels job service","It's free, and it unlocks free French classes, the Brulingua app, job matching, an adviser, and free recognition of your degree. Register online or at a branch, and bring your ID. "+A('https://be.brussels/en/employment/job-brussels/registering-jobseeker','How to register')+"."],
+ ["Fix your LinkedIn","Set your location to Brussels, use a headline from the Toolkit tab, and add \"EU work authorisation\". Turn on Open to Work for recruiters only. Recruiters search by location first."],
+ ["Set three job alerts","On EU Bubble Jobs, EuroBrussels and LinkedIn, for Partnerships Manager, Membership Manager and Account Manager."],
+ ["Apply to the best matches on the Jobs tab","Tailor your CV with the AI prompt in the Toolkit tab and log each application in the Tracker."],
+ ["Book one coffee and one event","Use the coffee-chat message in the Toolkit tab, and pick an event from the People & events tab."]
+].map(([t,d])=>`<li><div><b>${t}</b>${d}</div></li>`).join('');
+
+const tasks=[
+ ["Register with Actiris","Ask about language cheques (free French) and Brulingua."],
+ ["Update LinkedIn: location, headline, About, Open to Work","All the text is in the Toolkit tab."],
+ ["Set job alerts on three sites","EU Bubble Jobs, EuroBrussels and LinkedIn."],
+ ["Send 4 tailored applications","Start with the High-fit jobs on the Jobs tab, and log each one in the Tracker."],
+ ["Send 5 messages to people","Use the coffee-chat message, and log each person under People in the Tracker."],
+ ["Register with 2 recruiters","Michael Page or Page Personnel, plus Randstad or Robert Half for temp work."],
+ ["Go to one event","Toastmasters, the American Club's Final Friday, or EuroMeet."],
+ ["Do 4 hours of French","Brulingua or a class."]
+];
+const key='sara-week-v1';let done={};try{done=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+function draw(){$('tasks').innerHTML=tasks.map(([t,d],i)=>`<label class="task${done[i]?' done':''}"><input type="checkbox" id="t${i}" ${done[i]?'checked':''}><span><b>${t}</b>${d}</span></label>`).join('');$('prog').style.width=(Object.values(done).filter(Boolean).length/tasks.length*100)+'%'}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(done))}catch(e){}};
+$('tasks').addEventListener('change',e=>{const i=e.target.id.slice(1);done[i]=e.target.checked;save();draw();$('t'+i)?.focus()});
+$('reset').addEventListener('click',()=>{done={};save();draw()});draw();
+
+$('days').innerHTML=[["Monday","Applications","4 tailored applications from your saved list"],["Tuesday","Reach out","Message 5–8 people, not companies"],["Wednesday","French","2 hours of French, then one short LinkedIn post"],["Thursday","Conversations","1–2 coffees or calls, then follow up on Monday's applications"],["Friday","Event and review","One evening event, then 20 minutes updating the Tracker"]].map(([d,t,x])=>`<div class="day"><span class="small">${d}</span><b>${t}</b><span>${x}</span></div>`).join('');
+
+$('phases').innerHTML=[
+ ["Weeks 1–2","Set up","Register with Actiris, rewrite your CV and LinkedIn, make a list of 40 target organisations, sign up with 3 temp agencies, and visit Toastmasters as a guest.",["4 applications","5 messages","1 event","4 hrs French"]],
+ ["Weeks 3–4","Build volume","Apply for January–February event-staff shifts (Motor Show, BRAFA, Batibouw).",["6 applications","8 messages","2 conversations","1 event","5 hrs French"]],
+ ["Weeks 5–8","Conversations","Ask everyone you meet for introductions. Start a volunteer role or temp job.",["6 applications","10 messages","3 conversations","1–2 events","5 hrs French"]],
+ ["Weeks 9–12","Turn it into offers","Apply mostly through referrals. Sign up to volunteer at the 20 km de Bruxelles.",["5 applications","10 messages","3–4 conversations","1 event","5 hrs French"]]
+].map(([w,t,d,n])=>`<div class="phase"><div><div class="when">${w}</div><b>${t}</b></div><div><p style="margin-bottom:6px">${d}</p><div class="nums">${n.map(x=>`<span>${x} / week</span>`).join('')}</div></div></div>`).join('');
+
+/* ---------- jobs ---------- */
+const LIVE=[
+ {org:"European Regions Airline Association (ERAA)",title:"Senior Manager / Head of Membership",where:"Brussels",deadline:"2027-01-03",fit:"High",type:"Association or chamber",why:"Keeping members happy, renewing them and bringing in new ones is the same job as keeping sponsors renewing. Asks for 5+ years in membership or account work.",url:"https://www.associationexecutives.org/job/senior-manager-head-of-membership-eraa.html"},
+ {org:"International institution (via Michael Page)",title:"Development and Fundraising Manager",where:"Brussels",deadline:"rolling",fit:"High",type:"NGO or nonprofit",why:"Explicitly covers finding sponsors, corporate partnerships and events, which was your day job. French or Dutch is only a plus.",url:"https://www.michaelpage.be/job-detail/development-and-fundraising-manager-brussels/ref/jn-122026-7160397"},
+ {org:"The British School of Brussels",title:"Partnerships Engagement & Development Officer",where:"Tervuren, near Brussels",deadline:"2026-12-30",fit:"High",type:"Other",why:"Managing relationships with businesses and supporting sponsorship and fundraising at an English-speaking school. Closes soon.",url:"https://www.eaie.org/job/partnerships-engagement-development-officer.html"},
+ {org:"JA Europe",title:"New Business Development Manager",where:"Brussels",deadline:"rolling",fit:"High",type:"NGO or nonprofit",why:"Finding corporate and foundation funders and closing deals: sponsorship sales for a youth-education charity. Pay is low (about €36,000 a year).",pay:"€36k/yr",url:"https://jaeurope.org/vacancies/new-business-development-manager-2/"},
+ {org:"SOLIDAR",title:"Communications and Membership Coordinator",where:"Brussels",deadline:"2027-01-04",fit:"Medium",type:"NGO or nonprofit",why:"Half membership work, half communications. Interviews happen as applications come in, so apply early.",url:"https://eububblejobs.com/job/communications-and-membership-coordinator-2026-december"},
+ {org:"Spaak Technologies",title:"Senior Account Executive",where:"Brussels, in office",deadline:"rolling",fit:"Medium",type:"Company",why:"Managing named company accounts and turning trials into longer contracts, much like renewals. It's software sales, and they take 3–5 years of B2B sales.",url:"https://www.eurobrussels.com/job_display/299629/Senior_Account_Executive_Spaak_Technologies_Brussels_Belgium"},
+ {org:"Bluecrux (Binocs)",title:"Account Manager SaaS",where:"Aalst or Mechelen, hybrid (train from Brussels)",deadline:"rolling",fit:"Medium",type:"Company",why:"Renewing and growing existing client accounts. English is fine and Dutch isn't required, but they'd like some software experience.",url:"https://www.brusselsjobs.com/job_display/298827/Account_Manager_SaaS_Bluecrux_Aalst_or_Mechelen_Belgium"},
+ {org:"International Seed Federation",title:"Congress Marketing and Partnerships Manager",where:"Nyon, Switzerland (partly remote)",deadline:"2026-12-22",fit:"Medium",type:"Association or chamber",why:"Selling sponsorship and exhibit space for a big congress, an exact skills match. But it's based in Switzerland with regular office days.",url:"https://www.associationexecutives.org/job/congress-marketing-and-partnerships-manager-isp.html"},
+ {org:"5Rights Foundation",title:"Head of Fundraising",where:"Remote from Belgium",deadline:"2027-01-19",fit:"Medium",type:"NGO or nonprofit",why:"Winning big partner commitments carries over, but it's senior (7+ years of fundraising) and a 1-year contract. Worth a stretch application.",url:"https://eububblejobs.com/job/head-of-fundraising-2026-december"},
+ {org:"Grayling",title:"Account Manager – Public Affairs",where:"Brussels",deadline:"2027-01-15",fit:"Medium",type:"Company",why:"Client account management carries over, but they want EU lobbying experience. A stretch.",url:"https://eububblejobs.com/job/account-manager-public-affairs-2026-december"},
+ {org:"Caritas Europa",title:"ECHO & INTPA Partnership Officer",where:"Brussels",deadline:"2027-01-10",fit:"Medium",type:"NGO or nonprofit",why:"Partner relationships carry over, but it's built around EU humanitarian funding you'd need to learn. A stretch.",pay:"from €4,047/mo",url:"https://eububblejobs.com/job/echo-intpa-partnership-officer-2026-december"},
+ {org:"European Judicial Training Network",title:"Team Leader, EU Integration and Partnership Project",where:"Brussels, 2 days home",deadline:"2026-12-31",fit:"Medium",type:"Association or chamber",why:"Lots of stakeholder management, but they want EU-funded project experience. A stretch, and it closes soon.",url:"https://www.associationexecutives.org/job/team-leader-eu-integration-and-partnership-project-ejtn.html"}
+];
+function drawLive(){
+ const td=new Date();td.setHours(0,0,0,0);
+ const open=LIVE.map((j,i)=>[j,i]).filter(([j])=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(j.deadline);return !m||new Date(+m[1],+m[2]-1,+m[3])>=td});
+ if(!open.length){$('live').innerHTML='<p class="small">All the openings checked in December have closed. Use the job sites below, and ask for an updated version of this app.</p>';return}
+ $('live').innerHTML=open.map(([j,i])=>`<div class="job"><div><b>${esc(j.title)}</b> <span class="small">· ${esc(j.org)}</span><div class="meta"><span class="pill ${j.fit==='High'?'hi':''}">${esc(j.fit)} fit</span><span class="pill">${esc(j.where)}</span><span class="pill">${j.deadline==='rolling'?'Open until filled':'Apply by '+esc(fmtDate(j.deadline))}</span>${j.pay?`<span class="pill">${esc(j.pay)}</span>`:''}</div><div class="small">${esc(j.why)}</div><div class="small" style="margin-top:4px"><a href="${esc(j.url)}">Open the job ad</a></div></div><div class="acts"><button class="sm" data-add="${i}" id="add${i}">Add to tracker</button></div></div>`).join('');
+ $('livenote').textContent=`${open.length} openings, checked by hand on 18 December 2026. Each one accepts English. Click "Add to tracker" to save it to your list.`;
+}
+function fmtDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return s;return new Date(+m[1],+m[2]-1,+m[3]).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+window.LIVE=LIVE;window.drawLive=drawLive;
+
+$('chips').innerHTML=["Partnerships Manager","Corporate Partnerships","Partnerships Officer","Membership Manager","Member Relations","Account Manager","Key Account Manager","Partner Manager","Sponsorship Manager","Business Development Manager","Corporate Fundraising","Stakeholder Engagement","Customer Success Manager","Events and Partnerships"].map(t=>`<li>${t}</li>`).join('');
+
+const lanes=[
+ {n:"EU-policy events and media: sponsorship sales",f:95,w:"The closest match to your old job. Brussels runs on policy conferences, and the companies behind them sell sponsorships in English. Look for business development, partnerships and account roles.",ex:[["Politico Europe careers","https://www.politico.eu/careers/"],["Euronews jobs","https://jobs.euronews.com/en/"],["European Business Summits","https://www.ebsummits.eu/"]]},
+ {n:"Associations: membership and partnerships",f:90,w:"Brussels has thousands of trade associations. They need people to win members, sell event sponsorships and look after member companies. That's account management with a different name.",ex:[["EuroBrussels: association jobs","https://www.eurobrussels.com/jobs/industry_associations"],["Association Executives job board","https://www.associationexecutives.org/careers/job-vacancies.html?regions=brussels"]]},
+ {n:"NGOs: corporate partnerships and fundraising",f:85,w:"NGOs need people to bring in companies as funders and keep them giving. It's sponsorship for a cause. They pay less than companies, but many work in English.",ex:[["EU Bubble Jobs: fundraising","https://eububblejobs.com/english-speaking-jobs-brussels"]]},
+ {n:"Sports in Belgium",f:75,w:"A smaller world, and most commercial jobs at Belgian clubs ask for French and Dutch. Your background still stands out, so use it for networking. Union Saint-Gilloise is the club English-speaking Brussels follows, and its English fan club is a way to meet its 100+ business partners.",ex:[["Union Saint-Gilloise business club","https://rusg.brussels/en/business/business-club"],["Golazo (sports events) jobs","https://jobs.golazo.com/"],["European Olympic Committees EU Office","https://www.euoffice.eurolympic.org/"],["Global Sports Jobs (international listings)","https://www.globalsportsjobs.com/jobs"]]},
+ {n:"US Embassy, US Missions and NATO",f:65,w:"Your American citizenship helps here. The US missions in Brussels hire local staff, so filter for jobs that don't require French or Dutch. NATO's civilian jobs are open to citizens of member countries. Both are competitive and slow, so send one or two a month.",ex:[["State Department: local jobs at embassies","https://careers.state.gov/career-paths/foreign-service/local-employment"],["NATO careers","https://www.nato.int/en/work-with-us/careers"]]},
+ {n:"Companies: account and partner management",f:65,w:"International companies with English-speaking European teams hire account managers, partner managers and customer success managers. They pay the most, with a car and bonus common.",ex:[["Michael Page: account manager jobs in Brussels","https://www.michaelpage.be/jobs/account-manager/brussels"],["BrusselsJobs (English business jobs)","https://www.brusselsjobs.com/"]]},
+ {n:"EU institutions",f:40,w:"Contract staff are hired from a standing database. You must hold an EU citizenship and usually need your degree recognised first. Register once, then answer calls for interest.",ex:[["EPSO contract staff, always open","https://selection.eu-careers.europa.eu/en/contract-staff-selection-procedures-always-open-registration"]]}
+];
+$('lanelist').innerHTML=lanes.map(l=>`<div class="lane"><div><span class="small">How well you fit</span><div class="meter"><i style="width:${l.f}%"></i></div></div><div><h3>${l.n}</h3><p style="margin-bottom:.4em">${l.w}</p><ul>${l.ex.map(([t,u])=>`<li>${A(u,t)}</li>`).join('')}</ul></div></div>`).join('');
+
+$('boardlist').innerHTML=[
+ ["EU Bubble Jobs","https://eububblejobs.com/english-speaking-jobs-brussels","English-speaking jobs in Brussels: associations, NGOs, consultancies. About 79 of 145 listings needed only English when checked.",1],
+ ["EuroBrussels","https://www.eurobrussels.com/jobs/brussels","The long-running EU-affairs board. It shows deadlines clearly.",1],
+ ["LinkedIn Jobs","https://www.linkedin.com/jobs/","Best for company jobs. Set the location to Brussels.",1],
+ ["jobsin.brussels","https://jobsin.brussels/english-speaking-jobs/","EU-affairs and mission-driven jobs, with an English-only filter.",0],
+ ["BrusselsJobs","https://www.brusselsjobs.com/","EuroBrussels' sister site for English-language business jobs.",0],
+ ["Association Executives","https://www.associationexecutives.org/careers/job-vacancies.html?regions=brussels","Jobs at international associations, with closing dates.",0],
+ ["englishjobs.be","https://englishjobs.be/in/brussels/brussels","Gathers English-language jobs from across Belgium.",0],
+ ["Actiris job search","https://www.actiris.brussels/en/citizens/","The public job service's listings. Some jobs go only to registered job seekers.",0]
+].map(([n,u,d,t])=>`<div class="box"><h3>${A(u,n)}${t?'<span class="tag">Start here</span>':''}</h3><p>${d}</p></div>`).join('');
+
+$('reclist').innerHTML=[
+ ["Michael Page","https://www.michaelpage.be","Mid-level and senior sales, key account and business development. Has also recruited NGO fundraisers."],
+ ["Page Personnel","https://www.pagepersonnel.be","Michael Page's sister firm for junior to mid-level roles, temp or permanent."],
+ ["Robert Walters","https://www.robertwalters.be/expertise/sales-and-marketing.html","Sales and marketing team in Brussels, plus temp work."],
+ ["Robert Half","https://www.roberthalf.com/be/en/jobs/brussels/sales-marketing","Sales and marketing jobs in Brussels, permanent and temp."],
+ ["Randstad","https://www.randstad.be/en/candidates/jobs/bruxelles","Temp and permanent work, with an English-language filter."],
+ ["Morgan Philips","https://be.morganphilips.com/en/sales-and-marketing","Sales and marketing roles, permanent, freelance or temp."],
+ ["Ellwood Atfield","https://www.ellwoodatfield.com/discipline/association-leadership/","Brussels specialist for associations and NGOs. Mostly senior roles, but worth one conversation."]
+].map(([n,u,d])=>`<div class="box"><h3>${A(u,n)}</h3><p>${d}</p></div>`).join('');
+
+$('bridges').innerHTML=[
+ ["Temp agencies","Ask Randstad, Robert Half and Robert Walters for English-only reception, event support or customer-success assignments."],
+ ["Event crew","Golazo, Belgium's big sports-events company, hires crew for races. "+A('https://www.golazo.com/crew/','Golazo crew')+". Trade fairs at Brussels Expo (Motor Show, BRAFA, Batibouw) hire hosts through staffing agencies."],
+ ["Freelance sponsorship or event sales","Sell for an event or association on commission or day rate, invoiced through Smart. See Belgium basics."],
+ ["Remote work for US sports","Brussels is 6 hours ahead of New York, so US mornings are your afternoons. Look for European-hours roles on TeamWork Online and Global Sports Jobs, and check how you'd be paid legally before you accept."]
+].map(([t,d])=>`<div class="box"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* ---------- people ---------- */
+$('netlist').innerHTML=[
+ ["American Club of Brussels","https://www.americanclubbrussels.org/","Open to every nationality, and non-members can come to events. It runs Final Friday drinks with the American Women's Club on the last Friday of each month."],
+ ["American Women's Club of Brussels","https://awcb.wildapricot.org","Founded 1949. US citizens and spouses can join. It's social rather than career-focused, but that's where friends and contacts come from."],
+ ["PWI Brussels","https://www.pwnglobal.net/c/pwi-brussels","An English-speaking network for professional women, with a mentoring programme and regular events."],
+ ["Toastmasters","https://www.toastmasters.org/Find-a-Club/00003286-the-brussels-toastmasters-club","The Brussels club speaks English and meets the 1st and 3rd Tuesday at 19:15. Guests are free. It's great practice for interviews."],
+ ["@seven","https://www.atseven.eu/","Monthly after-work gatherings for Brussels internationals since 2003. More social than professional."],
+ ["EuroMeet","https://www.meetup.com/multicultural-meetings/","Free Friday-evening meetups. Many people who come work at EU institutions, NGOs and embassies."],
+ ["bEUnion fan club","https://rusg.brussels/en/fan-clubs","Union Saint-Gilloise's English-speaking fan club. It's the easiest way into the club's business community."],
+ ["AmCham Belgium","https://www.amcham.be/","The American Chamber of Commerce. Its events are for member companies, so meet its people through the American Club or LinkedIn instead."],
+ ["Your husband's network","","Ask him for 10 introductions to friends or colleagues who work at companies you're targeting. The Toolkit tab has a ready-made note he can forward."]
+].map(([n,u,d])=>`<div class="box"><h3>${u?A(u,n):n}</h3><p>${d}</p></div>`).join('');
+
+$('events').innerHTML=[
+ ["8–17 Jan 2027","Brussels Motor Show, Brussels Expo","Work: exhibitor and host staff. See how big brands do sponsorship."],
+ ["14–23 Jan 2027","Brussels Jazz Festival, Flagey","Arts sponsors, and a good night out."],
+ ["24–31 Jan 2027","BRAFA Art Fair, Brussels Expo","Work: staff. Corporate partners on show."],
+ ["30 Jan 2027","American Club Medieval Dinner, Roy d'Espagne","The American community."],
+ ["12–21 Feb 2027","Batibouw, Brussels Expo","Work: staff."],
+ ["Every Tuesday","Toastmasters (1st and 3rd) or Berlaymont Toastmasters (2nd and 4th)","Speaking practice and friendly professionals."],
+ ["Every Friday","EuroMeet","Free, international, relaxed."],
+ ["Last Friday of each month","Final Friday drinks (American Club and AWCB)","American network."],
+ ["11 Apr 2027","Leuven Marathon","Volunteer or crew work."],
+ ["26 May 2027","PWI Brussels spring networking","Professional women's network."],
+ ["30 May 2027","20 km de Bruxelles","Volunteer: the organiser needs hundreds."],
+ ["20 Aug 2027","Memorial Van Damme athletics, King Baudouin Stadium","A Diamond League meet. Volunteer, and meet sports sponsors."]
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+$('vols').innerHTML=[
+ ["Give a Day","https://www.giveaday.eu/en-be","Brussels' volunteering platform. Filter for sports and events."],
+ ["20 km de Bruxelles","https://www.brussels.be/20-km-brussels","Sunday 30 May 2027. Sign up in spring."],
+ ["Memorial Van Damme","https://www.brussels.be/memorial-van-damme","Friday 20 August 2027. A top athletics meet with big sponsors."]
+].map(([n,u,d])=>`<div class="box"><h3>${A(u,n)}</h3><p>${d}</p></div>`).join('');
+
+/* ---------- toolkit ---------- */
+const KITS=[
+ ["LinkedIn headline: for NGOs","Corporate Partnerships | 5 years managing sponsor relationships at the Atlanta Braves (MLB) | Partner stewardship, activation & impact reporting | Brussels, EU work rights"],
+ ["LinkedIn headline: for associations","Member & Partner Relations | Renewals, events and year-round service for [45] corporate partners at the Atlanta Braves (MLB) | Brussels-based EU citizen | English native, French in progress"],
+ ["LinkedIn headline: for companies","Account Manager, Partner Portfolios | Renewals, contract delivery & client reporting for [45] accounts | Ex-Atlanta Braves Corporate Partnerships | Brussels, EU work authorisation"],
+ ["LinkedIn About section","For five years I looked after the companies that sponsor the Atlanta Braves. I started as a trainee in Corporate Partnership Services and moved up to account manager, responsible for [45] partner accounts, up from [20] when I took over the portfolio.\n\nMy job was to make sure each partner received what they had signed for and wanted to come back. I planned activations, ran hospitality and partner events, tracked contract deliverables and wrote the end-of-season reports that showed what each investment achieved. That meant working every day with marketing, ticketing, community relations, legal and finance, and keeping senior contacts informed when plans changed.\n\nBefore the Braves, I worked with the New York Islanders (NHL) as [role].\n\nI am now based in Brussels. I am an EU citizen with full right to work, a native English speaker, and I am studying French (currently [A2]).\n\nI am looking for roles where long-term partner relationships matter: corporate partnerships at an NGO or foundation, member and partner relations at an association, or account management for a company with European clients. Partners trust me to deliver what was promised and to tell them early when something needs to change.\n\nHappy to talk. Message me here or at [email]."],
+ ["European-style CV (2 pages)",`[FULL NAME]
+Brussels, Belgium | +32 [phone] | [email] | linkedin.com/in/[handle]
+EU citizen – full right to work in Belgium
+
+PROFILE
+Partnership and account manager with [5] years' experience managing corporate partner portfolios in professional sport (Atlanta Braves, MLB). Responsible for [45] partner accounts, from contract delivery and events to reporting and renewal. Now based in Brussels; native English, French [A2] and improving.
+
+KEY SKILLS
+- Partner and stakeholder relationship management
+- Account management and renewals
+- Contract management and delivery of commitments
+- Event and hospitality management
+- Reporting, impact measurement and partner recaps
+- Cross-department coordination (marketing, legal, finance, operations)
+- Budget monitoring
+- CRM and data management ([Salesforce / KORE / other])
+
+PROFESSIONAL EXPERIENCE
+
+Atlanta Braves (Major League Baseball) – Atlanta, USA     [MM/2019] – [MM/2024]
+Corporate Partnership Services
+Account Manager [dates] | Coordinator [dates] | Trainee [dates]
+- Managed a portfolio of [45] corporate partners (up from [20]) worth about US$[X]M (€[X]M) a year, as main contact from contract signature to renewal.
+- Delivered [X] contractual commitments per season (branding, digital, hospitality, activations, community programmes), coordinating [6] internal departments.
+- Planned and ran [X] partner events per season for up to [X] guests, within budgets of up to US$[X]k.
+- Wrote end-of-season impact reports for [X] partners that supported renewals worth US$[X]M.
+- Contributed to a [X]% partner retention rate; promoted twice in [X] years; trained [X] new trainees.
+
+New York Islanders (National Hockey League) – New York, USA     [MM/YYYY] – [MM/YYYY]
+[Job title], [Department]
+- Supported the partnerships team on [X] accounts: proposals, contracts and recap reports.
+- Coordinated match-day partner activations and signage for [X] home games.
+- Helped organise [X] partner and community events.
+
+EDUCATION
+[Degree] – [University], [City, USA]     [Year]
+
+LANGUAGES
+English – native (C2)
+French – [A2], studying [X] hours a week; aiming for B1 by [month/year]
+
+OTHER
+Volunteering: [any Brussels volunteering]
+Tools: [Salesforce / KORE / Microsoft 365 / Excel / Canva]
+References available on request`,1],
+ ["Achievement lines to pick from (15)",`- Kept [X]% of a [45]-partner portfolio year on year by agreeing goals with each partner early and reviewing progress every [quarter].
+- Grew my portfolio from [20] to [45] accounts in [X] years while keeping partner satisfaction at [X]/10.
+- Prepared and supported renewal discussions for [X] contracts worth US$[X]M (€[X]M), including [X] multi-year extensions.
+- Wrote [X] annual impact reports for corporate partners, turning attendance, media and engagement data into evidence partners used to justify continued funding.
+- Tracked and delivered [X]+ contractual commitments a year across [X] accounts, [X]% on time.
+- Designed and ran [X] partner activations per season reaching [X] attendees and [X] online impressions.
+- Organised [X] partner and member events a year for [X]–[X] guests, from budget and suppliers to guest list and follow-up.
+- Managed hospitality for [X] senior partner contacts per season, building relationships that led to [X] upgrades or new commitments.
+- Single point of contact between partners and [6] internal teams, so partners never had to chase several people.
+- Coordinated [X] corporate-funded community programmes with the club's foundation, involving [X] employee volunteers.
+- Resolved [X] delivery issues per season, many on the day, without losing a single partner over service.
+- Onboarded [X] new partners a year with a 30-day welcome plan, so first deliverables went live within [X] weeks.
+- Kept accurate records for [X] accounts in [Salesforce/KORE], cutting reporting time by [X]%.
+- Managed event and activation budgets of US$[X]k (€[X]k) a year, finishing on or under budget.
+- Trained and mentored [X] trainees and coordinators; wrote the team's [deliverables checklist], still in use.`,1],
+ ["Explaining your time since moving","After [five] years with the Atlanta Braves, I moved to Brussels in [month year] [with my husband]. I used the time since then to settle properly: residency and paperwork, French classes [X hours a week] (I am now at [A2] level), and getting to know the Brussels partnership and non-profit sector through [networking events / volunteering with X]. I am now settled here for the long term and ready to commit fully to a new role."],
+ ["Cover letter","Dear [Ms/Mr Surname / Selection Committee],\n\nI am writing to apply for the position of [Partnerships Officer] at [Organisation], advertised on [EuroBrussels / your website]. I recently settled in Brussels, I hold EU citizenship with full right to work in Belgium, and I would like to bring five years of corporate partner management to [Organisation]'s work on [specific programme or cause].\n\nAt the Atlanta Braves (Major League Baseball), I progressed from trainee to account manager in Corporate Partnership Services. By [2024] I was the main contact for [45] partner companies, up from [20], with a combined annual value of around €[X]M. I coordinated everything each contract promised (events, hospitality, branding and community programmes) with colleagues across [six] departments, and wrote the year-end reports partners used to decide whether to renew. [X]% of my accounts renewed.\n\nYour [role] involves [two points from the job ad]. That was the core of my work each season: understanding what a partner needs to show internally, delivering it reliably and reporting clearly on the results.\n\nI am a native English speaker and I am studying French (currently [A2], aiming for B1 by [month/year]).\n\nI would welcome the chance to discuss how I could contribute. Thank you for your time.\n\nKind regards,\n[Full name]\n[Phone] | [Email] | [LinkedIn]"],
+ ["AI prompt: tailor your CV and letter to a job","I'm applying for the job posting below. Here is my current CV. Rewrite my CV for this specific role: use the same words the posting uses, lead with the results most relevant to it, translate US sports terms into ones a European employer will recognise, keep it to 2 pages, and add a line saying I have full EU work authorisation. Then write a cover letter of under 250 words in a warm, confident, European tone.\n\nJOB POSTING:\n[paste here]\n\nMY CV:\n[paste here]"],
+ ["Coffee-chat message","Hi [Name], I moved to Brussels from the US, where I spent 5 years managing corporate partnerships for the Atlanta Braves. I'm not asking for a job. I'd value 15 minutes to hear how partnerships work at [organisation] and who else I should talk to. Coffee near your office, any day this or next week?"],
+ ["Note your husband can forward","Hi [friend], my wife Sara has just moved to Brussels. She spent 5 years managing corporate sponsors for the Atlanta Braves and is looking for partnerships, membership or account-management work here (she has full EU work rights). Would you be open to a 15-minute coffee with her, or know someone at [company/sector] she should meet? Happy to connect you both. Thanks!"],
+ ["Interview: \"Why Brussels?\"","- One personal sentence: \"My husband lives here and I'm here for the long term.\" Employers want to know you'll stay.\n- Professional reason: Brussels has more associations, NGOs and international companies that run on partnerships than almost anywhere. It's a natural place to keep doing this work.\n- Link it to them: \"Your organisation is one I hoped to work with because [specific reason].\""],
+ ["Interview: \"How's your French?\"","- Be honest and specific: \"I'm at [A2]. I can handle everyday conversation and simple emails, and I study [X] hours a week.\"\n- Give a plan: \"I'm aiming for B1 by [date].\"\n- Reassure: \"The partner work in this role is in English. I'm building French so I can follow meetings and work with French-speaking partners.\"\n- Never overstate your level. They may switch to French to test it."],
+ ["Interview: \"You come from sports. Why us?\"","- The core skill is the same: \"In sport, a partner invests money and wants visible, measurable value. [A corporate donor wants impact to report / a member wants a reason to renew / a client wants delivery and a reason to stay.]\"\n- Proof: [45] accounts, [X]% renewal rate, 81 home games a season of deadline-driven work.\n- Motivation: one sentence on their mission or product, plus wanting work with a longer horizon than one season."],
+ ["Interview: \"What are your salary expectations?\"","- Answer in gross per month, \"before benefits\", and ask what the package includes.\n- NGOs and associations often have fixed scales, so you can ask: \"What budget is set for this role?\"\n- If pressed, use the ranges on the Belgium basics tab. Example: \"Based on my experience and the role, around €[X] gross a month, depending on the full package.\""],
+ ["Interview: \"Tell us about a conflict with a stakeholder\"","Use a real example in this shape:\n- Situation: a partner wanted [an activation on a date] that clashed with [another partner's exclusivity / an operations rule].\n- Task: protect both relationships and the contracts.\n- Action: told the partner early, explained the constraint honestly, worked with [operations/legal] on two alternatives, and added [extra value].\n- Result: the partner accepted [option], and renewed [for X years / at a higher level].\n- Lesson: \"Raise problems early and come with options, not just bad news.\""]
+];
+$('kits').innerHTML=KITS.map(([t,b,mono],i)=>`<details class="kit"><summary>${t}</summary><div class="body"><div class="tools" style="margin:0"><button class="sm" data-copy="${i}" id="cp${i}">Copy</button></div><pre id="kp${i}" class="${mono?'mono':''}"></pre></div></details>`).join('');
+KITS.forEach(([,b],i)=>$('kp'+i).textContent=b);
+$('kits').addEventListener('click',async e=>{const b=e.target.closest('button[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(KITS[b.dataset.copy][1]);b.textContent='Copied'}catch(err){const r=document.createRange();r.selectNodeContents($('kp'+b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: press Cmd+C'}setTimeout(()=>b.textContent='Copy',2500)});
+
+/* ---------- basics ---------- */
+$('pay').innerHTML=[
+ ["Account manager / business developer (company)","€4,000","€5,000","Car + about 15% bonus"],
+ ["Key account / business development manager (company)","€4,500","€5,500","Car + about 20% bonus"],
+ ["Event manager (consumer brands)","€3,600","€4,200","Car + bonus"],
+ ["NGO fundraising or partnerships officer","about €3,100–3,900","about €4,000–5,500","Usually fixed pay scales"]
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+$('norms').innerHTML=[
+ ["Your CV","Two pages, most recent job first. List languages with levels (A1–C2). No photo or date of birth needed. Bring certificates to the interview rather than attaching them."],
+ ["Cover letter","Expected, and short: half a page to a page. Name the job and the organisation."],
+ ["Interviews","Fairly formal. Dress smart and arrive on time, and call ahead if you'll be late. Use surnames until invited otherwise. Back up claims with numbers, and never criticise a past employer. Some firms use tests or assessment days."],
+ ["Timing","Hiring is busiest January–May and September–November. Late December and summer are slow. A mid-level hire often takes 6–8 weeks."],
+ ["Following up","A polite email after a week is fine. If there's no word after 4 weeks, assume no and move on."],
+ ["Your edge","Say \"EU work authorisation, no sponsorship needed\" everywhere. Many international applicants need visas, and you don't."]
+].map(([t,d])=>`<div class="box"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+$('cefr').innerHTML=[["A1","Simple phrases about everyday things"],["A2","Short routine conversations and simple notes"],["B1","Handles familiar work topics and can describe plans"],["B2","Joins discussions fluently and argues a point"],["C1","Uses the language flexibly for complex topics"],["C2","Understands almost everything, with fine nuance"]].map(([a,b])=>`<tr><td><b>${a}</b></td><td>${b}</td></tr>`).join('');
+
+/* ---------- tracker ---------- */
+const cfg={
+ jobs:{label:'job',wait:'Applied',fields:[['org','Organisation','text',1],['title','Job title','text',1],['link','Link to the posting','url'],['sector','Type of employer','select',0,['NGO or nonprofit','Association or chamber','Events or media','Sports body','NATO or EU','Company','Other']],['date','Date applied','date'],['status','Status','select',0,['To apply','Applied','Interview','Offer','No reply','Rejected']],['notes','Notes','textarea']],head:r=>r.title,sub:r=>r.org},
+ people:{label:'person',wait:'Messaged',fields:[['name','Name','text',1],['org','Organisation','text'],['role','Their role','text'],['how','How I found them','text'],['date','Date contacted','date'],['status','Status','select',0,['To contact','Messaged','Replied','Coffee booked','Met']],['next','Next step','text'],['notes','Notes','textarea']],head:r=>r.name,sub:r=>[r.role,r.org].filter(Boolean).join(', ')}
+};
+const SK='sara-tracker-v1';
+let db={jobs:[],people:[]};
+try{const s=localStorage.getItem(SK);if(s){const o=JSON.parse(s);db={jobs:o.jobs||[],people:o.people||[]}}}catch(e){}
+const store=()=>{try{localStorage.setItem(SK,JSON.stringify(db))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const days=s=>{if(!s||!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const[y,m,d]=s.split('-').map(Number);const t=new Date();t.setHours(0,0,0,0);return Math.round((t-new Date(y,m-1,d))/864e5)};
+const isDue=(k,r)=>r.status===cfg[k].wait&&days(r.date)>=7;
+const statuses=k=>cfg[k].fields.find(f=>f[0]==='status')[4];
+let tab='jobs',editing=null,lastDel=null;
+$('forms').innerHTML=Object.entries(cfg).map(([k,c])=>`<form class="box form" id="form-${k}" ${k!==tab?'hidden':''}><h3 class="wide" id="ft-${k}" style="margin:0">Add a ${c.label}</h3>${c.fields.map(([n,l,t,req,opts])=>{const id=`${k}-${n}`;const ctl=t==='select'?`<select id="${id}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>`:t==='textarea'?`<textarea id="${id}"></textarea>`:`<input id="${id}" type="${t}" ${req?'required':''}>`;return `<label class="${t==='textarea'?'wide':''}">${l}${ctl}</label>`}).join('')}<div class="wide tools" style="margin:0"><button type="submit" id="save-${k}">Save</button><button type="button" class="ghost" id="cancel-${k}" hidden>Cancel edit</button></div></form>`).join('');
+function resetForm(k){$('form-'+k).reset();editing=null;$('ft-'+k).textContent='Add a '+cfg[k].label;$('save-'+k).textContent='Save';$('cancel-'+k).hidden=true}
+function render(){
+ const j=db.jobs,p=db.people,sent=j.filter(r=>r.status!=='To apply');
+ const wk=sent.filter(r=>{const d=days(r.date);return d!==null&&d<7}).length;
+ const iv=j.filter(r=>r.status==='Interview'||r.status==='Offer').length;
+ const due=j.filter(r=>isDue('jobs',r)).length+p.filter(r=>isDue('people',r)).length;
+ const talks=p.filter(r=>r.status==='Coffee booked'||r.status==='Met').length;
+ $('kpis').innerHTML=[[wk,'applications in the last 7 days (goal: 4)'],[sent.length,'applications sent in total'],[talks,'coffees booked or done'],[iv,'interviews or offers'],[due,'follow-ups due']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+ document.querySelectorAll('.ttab').forEach(b=>{const on=b.dataset.k===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ Object.keys(cfg).forEach(k=>$('form-'+k).hidden=k!==tab);
+ const fs=$('fstatus'),cur=fs.value;
+ fs.innerHTML=['All','Follow-up due',...statuses(tab)].map(o=>`<option>${o}</option>`).join('');
+ fs.value=[...fs.options].some(o=>o.value===cur)?cur:'All';
+ const q=$('q').value.trim().toLowerCase(),c=cfg[tab];
+ const rows=db[tab].filter(r=>(fs.value==='All'||(fs.value==='Follow-up due'?isDue(tab,r):r.status===fs.value))&&(!q||Object.values(r).join(' ').toLowerCase().includes(q)));
+ $('list').innerHTML=rows.length?rows.map(r=>{const d=days(r.date),sub=c.sub(r);return `<div class="item"><div><b>${esc(c.head(r))}</b>${sub?` <span class="small">· ${esc(sub)}</span>`:''}<div style="margin-top:6px"><span class="pill">${esc(r.status)}</span>${isDue(tab,r)?'<span class="pill due">Follow up</span>':''}${d!==null?`<span class="small">${d===0?'today':d===1?'yesterday':d+' days ago'}</span>`:''}</div>${r.next?`<div class="small">Next: ${esc(r.next)}</div>`:''}${r.notes?`<div class="small">${esc(r.notes)}</div>`:''}${/^https?:\/\//.test(r.link||'')?`<div class="small"><a href="${esc(r.link)}">Open posting</a></div>`:''}</div><div class="acts"><button class="ghost sm" data-a="edit" data-id="${esc(r.id)}">Edit</button><button class="ghost sm" data-a="del" data-id="${esc(r.id)}">Delete</button></div></div>`}).join(''):`<p class="small" style="margin-top:12px">${db[tab].length?'Nothing matches this filter.':(tab==='jobs'?'Nothing here yet. Add a job above, or use "Add to tracker" on the Jobs tab.':'Nothing here yet. Add the first person you message.')}</p>`;
+ $('undo').hidden=!lastDel;
+ document.querySelectorAll('[data-add]').forEach(b=>{const jb=LIVE[b.dataset.add];if(jb&&db.jobs.some(x=>x.link===jb.url)){b.textContent='In your tracker';b.disabled=true;b.classList.add('ghost')}});
+}
+Object.keys(cfg).forEach(k=>{
+ $('form-'+k).addEventListener('submit',e=>{e.preventDefault();const r={};cfg[k].fields.forEach(([n])=>r[n]=$(`${k}-${n}`).value.trim());if(!r.date&&r.status!==statuses(k)[0])r.date=today();const old=editing&&db[k].find(x=>x.id===editing);if(old)Object.assign(old,r);else{r.id=Date.now().toString(36);db[k].unshift(r)}store();resetForm(k);render()});
+ $('cancel-'+k).addEventListener('click',()=>resetForm(k));
+});
+document.querySelector('.ttabs').addEventListener('click',e=>{const b=e.target.closest('.ttab');if(!b)return;resetForm(tab);tab=b.dataset.k;render()});
+$('q').addEventListener('input',render);$('fstatus').addEventListener('change',render);
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;const i=db[tab].findIndex(x=>x.id===b.dataset.id);if(i<0)return;const r=db[tab][i];
+ if(b.dataset.a==='edit'){editing=r.id;cfg[tab].fields.forEach(([n])=>$(`${tab}-${n}`).value=r[n]||'');$('ft-'+tab).textContent='Edit this '+cfg[tab].label;$('save-'+tab).textContent='Save changes';$('cancel-'+tab).hidden=false;$('form-'+tab).scrollIntoView({block:'start'});$(`${tab}-${cfg[tab].fields[0][0]}`).focus()}
+ else{lastDel={k:tab,r,i};db[tab].splice(i,1);if(editing===r.id)resetForm(tab);store();render()}});
+$('undo').addEventListener('click',()=>{if(!lastDel)return;db[lastDel.k].splice(lastDel.i,0,lastDel.r);tab=lastDel.k;lastDel=null;store();render()});
+$('copyb').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(db));$('bmsg').textContent='Copied. Paste it into an email to yourself.'}catch(e){$('restore').value=JSON.stringify(db);$('bmsg').textContent="Copy didn't work, so the backup is in the box below. Select it and copy it."}});
+$('rest').addEventListener('click',()=>{try{const o=JSON.parse($('restore').value);if(!Array.isArray(o.jobs)||!Array.isArray(o.people))throw 0;db={jobs:o.jobs,people:o.people};store();lastDel=null;$('restore').value='';$('bmsg').textContent=`Restored ${db.jobs.length} jobs and ${db.people.length} people.`;render()}catch(e){$('bmsg').textContent="That doesn't look like a backup from this app. Paste the whole thing."}});
+$('live').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const j=LIVE[b.dataset.add];if(!j||db.jobs.some(x=>x.link===j.url))return;db.jobs.unshift({id:Date.now().toString(36),org:j.org,title:j.title,link:j.url,sector:j.type||'Other',date:'',status:'To apply',notes:(j.deadline&&j.deadline!=='rolling'?'Apply by '+fmtDate(j.deadline)+'. ':'')+j.why});store();render()});
+drawLive();render();
+}
+</script>
+</body>
+</html>
